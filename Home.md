@@ -10,6 +10,8 @@ Part of Brian Ward's open learning lab at **[sumoward.github.io](https://sumowar
 - **[Architecture](Architecture)** — MV3 service worker, absolute-deadline persistence, offscreen audio playback, and Mermaid lifecycle diagram
 - **[Usage and FAQ](Usage-and-FAQ)** — Presets (6 / 8 / 11 min + 2-min ice bath), wake/restart recovery, alarm behavior, and permissions explained
 
+- **[AI & Agent Lessons Learned](AI-Lessons-Learned)** — Zero-dependency MV3 discipline, service-worker suspension recovery, and offscreen audio playback
+
 ## What Was Explored Here
 
 - Shipping a complete, accessible Manifest V3 extension with **zero npm dependencies and zero build step**
