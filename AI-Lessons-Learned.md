@@ -1,19 +1,11 @@
-# AI & Agent Lessons Learned (Egg, exactly — Chrome)
+# AI Lessons Learned — Egg, exactly — Chrome
 
-This page records what we learned about working with AI and autonomous coding agents while building **Egg, exactly** (`sumoward/egg-timer-chrome`).
+## Optional alert effects must not block the timer
 
-## How AI & Agents Interacted with Zero-Dependency Chrome MV3
+[Devin Review on PR #1](https://github.com/sumoward/egg-timer-chrome/pull/1) found that a rejected `notifications.clear` could block idle get/start/reset. The agent made cleanup best-effort and added a denial regression. Review also found duplicate completion windows on Chrome 120. Using `runtime.getContexts` let the worker focus an existing timer window without reading tab URLs.
 
-- **Zero-dependency / zero-build is a superpower for small extensions:** Plain JavaScript, HTML, and CSS eliminated bundler drift, lockfile churn, and npm security noise — agents could edit, run Node tests, and load unpacked directly in Chrome.
-- **MV3 service workers sleep unpredictably:** Relying on `setInterval` inside a background worker fails after ~30 seconds of idle time. Persisting absolute deadlines in `chrome.storage.local` and scheduling `chrome.alarms` made countdowns survive worker suspension and browser restarts.
-- **Audio in MV3 requires the Offscreen Document API:** Service workers cannot play `<audio>` directly; wiring `offscreen.html` / `offscreen.js` cleanly handled repeating alarm playback without keeping a visible tab open.
+## Packaging CI needed a second locale
 
-## Verification Boundaries
+[PR #2](https://github.com/sumoward/egg-timer-chrome/pull/2) reproduced a `UnicodeDecodeError` when the scripts read the UTF-8 manifest under CP932. Store scripts now specify UTF-8. CI checks both packaging and validation with `LC_ALL=C`, Python UTF-8 mode off, and locale coercion off.
 
-- **Deterministic Node tests + automated store packaging:** Timer state math and Chrome Web Store asset/zip generation run cleanly in CI, while real OS sleep/wake audio playback and popup accessibility benefit from live Chrome checks.
-
-## Practical Takeaways
-
-- **Skip frameworks when a tool does one job well:** Zero-build MV3 extensions are faster to audit, test, and maintain.
-- **Never trust in-memory timers in MV3 service workers:** Always persist absolute target timestamps and reconcile on every wake.
-- **Automate store packaging early:** Scripting ZIP creation and asset generation prevents manual release mistakes.
+The real Chrome recording verified a full cook and bath, but mock browser APIs remain necessary for deterministic denial tests. Neither the recording nor mocks establish native notification-center policy or spoken screen-reader output.
